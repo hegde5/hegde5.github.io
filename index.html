@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinay Hegde | Senior Software &amp; Platform Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Tahoma,"MS Sans Serif",Arial,sans-serif;font-size:13px}
+a{color:inherit}
+#desk,#term,#simple{display:none}
+body[data-theme=win95] #desk{display:block}
+body[data-theme=terminal] #term{display:block}
+body[data-theme=simple] #simple{display:block}
+
+/* ---------- theme switcher ---------- */
+#switch{position:fixed;z-index:9000;display:flex;gap:3px}
+#switch button{font:inherit;cursor:pointer}
+#switch .lbl{display:none}
+body[data-theme=terminal] #switch .lbl,body[data-theme=simple] #switch .lbl{display:inline}
+
+/* ---------- WIN95 ---------- */
+body[data-theme=win95]{background:#008080;overflow:hidden;color:#000}
+.raised{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf}
+.sunken{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040,inset -1px -1px #dfdfdf}
+.pressed{border-color:#404040 #fff #fff #404040!important;box-shadow:inset 1px 1px #808080!important}
+body[data-theme=win95] #switch{right:84px;bottom:5px}
+body[data-theme=win95] #switch button{height:28px;min-width:28px;padding:0 6px;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+body[data-theme=win95] #switch button.on{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px;font-weight:bold}
+#icons{position:absolute;top:10px;left:10px;display:grid;grid-template-columns:80px;gap:8px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;padding:4px;text-align:center;cursor:default;user-select:none;-webkit-user-select:none;border:1px dotted transparent}
+.icon .g{font-size:34px;line-height:1;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5))}
+.icon span{font-size:12px;line-height:1.15;text-shadow:1px 1px #000}
+.icon:focus,.icon.sel{outline:none;border-color:#fff}
+.icon:focus span,.icon.sel span{background:#000080;text-shadow:none}
+.win{position:absolute;display:flex;flex-direction:column;padding:2px;max-width:calc(100vw - 8px);max-height:calc(100% - 46px)}
+.win.min{display:none}
+.win.max{left:0!important;top:0!important;width:100vw!important;height:calc(100% - 38px)!important;max-width:none}
+.tb{display:flex;align-items:center;gap:4px;padding:2px 3px;background:#808080;color:#c0c0c0;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none;cursor:default}
+.win.active .tb{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{width:18px;height:16px;padding:0;font:bold 10px/1 Arial;line-height:12px;color:#000;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;cursor:default}
+.tb button:active{border-color:#404040 #fff #fff #404040}
+.menubar{display:flex;gap:12px;padding:2px 6px;border-bottom:1px solid #808080}
+.body{flex:1;overflow:auto;margin:2px;padding:12px;background:#fff;color:#000;min-height:80px}
+.win .body h2{margin:0 0 2px;font-size:20px}
+.muted{color:#555}
+.job{margin:0 0 14px;padding-bottom:10px;border-bottom:1px dotted #999}
+.job:last-child{border:0}
+.job .jt{font-size:14px}
+.job .jd{color:#555;margin:1px 0 4px}
+.job ul{margin:4px 0 0;padding-left:20px}
+.job li{margin:2px 0}
+.lk{display:flex;flex-direction:column;gap:6px}
+.lk a{display:block;padding:6px 10px;text-decoration:none}
+.lk small{display:block;opacity:.7}
+body[data-theme=win95] .lk a{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+body[data-theme=win95] .lk a:active{border-color:#404040 #fff #fff #404040}
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:38px;display:flex;align-items:center;gap:4px;padding:3px;z-index:8000;border-top:2px solid #fff;background:#c0c0c0}
+#start{height:30px;padding:0 8px;font:bold 13px Tahoma,Arial;display:flex;align-items:center;gap:5px;color:#000;cursor:pointer;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+#start.open{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080}
+#tasks{flex:1;display:flex;gap:3px;min-width:0;overflow:hidden;margin-right:96px}
+.task{height:30px;max-width:160px;flex:1 1 0;min-width:34px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;padding:0 6px;font:13px Tahoma,Arial;color:#000;cursor:default;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+.task.on{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080;font-weight:bold;background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+#clock{position:absolute;right:4px;bottom:5px;height:28px;padding:0 10px;display:flex;align-items:center;border:2px solid;border-color:#808080 #fff #fff #808080;color:#000;font-size:12px}
+#menu{position:fixed;left:3px;bottom:38px;width:200px;z-index:8500;display:none;padding:2px;border:2px solid;border-color:#fff #404040 #404040 #fff;background:#c0c0c0;box-shadow:inset -1px -1px #808080,2px 2px 0 rgba(0,0,0,.4)}
+#menu.open{display:flex}
+#menu .side{width:26px;background:linear-gradient(0deg,#000080,#1084d0);color:#fff;font:bold 17px Arial;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 3px;letter-spacing:1px}
+#menu .side b{color:#c0c0c0}
+#menu ul{list-style:none;margin:0;padding:0;flex:1;color:#000}
+#menu li{padding:7px 10px;cursor:default;display:flex;gap:8px;align-items:center;font-size:13px}
+#menu li:hover{background:#000080;color:#fff}
+#menu hr{border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:2px 3px}
+#off{position:fixed;inset:0;background:#000;color:#ff9a00;z-index:99999;display:none;align-items:center;justify-content:center;text-align:center;font:22px/1.4 "VT323",monospace;padding:20px;cursor:pointer}
+#off.on{display:flex}
+@media (max-width:700px){
+ .win{left:0!important;top:0!important;width:100vw!important;height:calc(100% - 38px)!important}
+ .win .tb button.mx{display:none}
+ .task{flex:0 0 40px;min-width:40px;font-size:0}.task::first-letter{font-size:15px}
+ #tasks{margin-right:96px}
+ #icons{grid-template-columns:repeat(3,84px)}
+}
+
+/* ---------- TERMINAL ---------- */
+body[data-theme=terminal]{background:#050805;color:#35ff6b;font-family:"VT323",ui-monospace,monospace;font-size:21px}
+body[data-theme=terminal] #switch{top:10px;right:12px}
+body[data-theme=terminal] #switch button{background:#0b140b;color:#35ff6b;border:1px solid #1d6b34;padding:3px 9px;font:inherit;font-size:17px}
+body[data-theme=terminal] #switch button.on{background:#35ff6b;color:#050805}
+#term{height:100%;overflow:auto;padding:54px 18px 40px;text-shadow:0 0 6px rgba(53,255,107,.55);position:relative}
+#term::after{content:"";pointer-events:none;position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+#tout{max-width:860px;margin:0 auto}
+#tout .line{margin:0 0 6px;white-space:pre-wrap;word-break:break-word}
+#tout .pr{color:#8dffb0}
+#tout a{color:#7df;text-decoration:underline}
+#tout .dim{color:#1fae48}
+#tout h2{margin:0;font-weight:normal;font-size:1.3em}
+#tout .job{border:0;margin:0 0 10px}
+#tout .job .jd,#tout .muted{color:#1fae48}
+#tout .lk a{background:none;padding:0;display:inline}
+#tout .lk{gap:2px}
+#tin{display:flex;gap:8px;max-width:860px;margin:6px auto 0}
+#tin input{flex:1;background:none;border:0;outline:0;color:inherit;font:inherit;text-shadow:inherit;caret-color:#35ff6b;min-width:0}
+.chips{max-width:860px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:18px;background:none;color:#35ff6b;border:1px solid #1d6b34;padding:1px 10px;cursor:pointer}
+.chips button:hover{background:#35ff6b;color:#050805}
+
+/* ---------- SIMPLE ---------- */
+body[data-theme=simple]{background:#fafaf8;color:#1c1c1a;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+body[data-theme=simple] #switch{top:12px;right:12px}
+body[data-theme=simple] #switch button{background:#fff;color:#1c1c1a;border:1px solid #d6d6d0;border-radius:8px;padding:5px 10px;font-size:13px}
+body[data-theme=simple] #switch button.on{background:#1c1c1a;color:#fff;border-color:#1c1c1a}
+#simple{height:100%;overflow:auto}
+#simple main{max-width:680px;margin:0 auto;padding:64px 22px 60px}
+#simple h1{font-size:34px;margin:0 0 4px;letter-spacing:-.02em}
+#simple h2.s{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#77776f;margin:40px 0 14px}
+#simple .muted{color:#666}
+#simple .job{border-bottom:1px solid #e6e6e0;padding-bottom:16px}
+#simple .job .jt{font-size:17px}
+#simple .lk{flex-direction:row;flex-wrap:wrap}
+#simple .lk a{border:1px solid #d6d6d0;border-radius:8px;padding:8px 14px;background:#fff;text-decoration:none}
+#simple .lk a:hover{border-color:#1c1c1a}
+#simple footer{margin-top:50px;color:#999;font-size:13px}
+@media (prefers-color-scheme:dark){
+ body[data-theme=simple]{background:#151514;color:#ecece8}
+ body[data-theme=simple] #switch button{background:#1f1f1d;color:#ecece8;border-color:#3a3a36}
+ body[data-theme=simple] #switch button.on{background:#ecece8;color:#151514}
+ #simple .muted,#simple .job .jd{color:#aaa}
+ #simple .job{border-color:#2d2d2a}
+ #simple .lk a{background:#1f1f1d;border-color:#3a3a36}
+}
+/* ---------- visual polish: chips, stats, timeline ---------- */
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
+.job .jt{font-size:15px}
+.job .role{display:block;font-weight:normal}
+.sum{margin:6px 0 2px;font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.tag{font-size:11px;line-height:1.5;padding:0 7px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:14px 0}
+.stat{padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:21px;line-height:1.2}
+.stat span{display:block;font-size:11px;line-height:1.3}
+.edu{margin:0 0 8px}
+.body h3,#tout h3{margin:14px 0 6px;font-size:14px}
+.win .tag{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.win .stat{background:#c0c0c0;border:2px solid;border-color:#808080 #fff #fff #808080}
+.win .stat b{color:#000080}
+.win .job .sum{color:#333}
+#tout .tag{border:1px solid #1d6b34;padding:0 6px;font-size:16px}
+#tout .tag::before{content:"#"}
+#tout .stats{margin:8px 0}
+#tout .stat{border:1px dashed #1d6b34}
+#tout .stat span{font-size:15px;color:#1fae48}
+#tout .jt b{text-decoration:underline}
+#simple .hello{font-size:14px;color:#77776f;margin-top:8px}
+#simple h1{font-size:46px;line-height:1.05}
+#simple .lead{font-size:19px;font-weight:600;margin:6px 0 0}
+#simple .bio{font-size:17px;color:#444;margin:14px 0 18px}
+#simple .lk{margin-bottom:6px}
+#simple .stats{margin:26px 0 0}
+#simple .stat{background:#fff;border:1px solid #e3e3dd;border-radius:12px;padding:14px 8px}
+#simple .stat b{font-size:26px;letter-spacing:-.02em}
+#simple .stat span{color:#777}
+#simple .tag{background:#efefe9;border-radius:99px;padding:2px 11px;font-size:13px}
+#simple .timeline{margin-left:6px}
+#simple .job{position:relative;border:0;border-left:2px solid #dcdcd4;padding:0 0 30px 24px;margin:0}
+#simple .job:last-child{padding-bottom:6px;border-color:transparent}
+#simple .job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fafaf8;border:3px solid #1c1c1a}
+#simple .job .jt{font-size:18px}
+#simple .job .role{color:#555;margin-top:1px}
+#simple .job .jd{font-size:13px;color:#888}
+#simple .sum{font-style:normal;color:#444;margin:8px 0 4px}
+#simple .job li{margin:5px 0}
+#simple .tags{margin-top:12px}
+@media (prefers-color-scheme:dark){
+ #simple .bio,#simple .sum,#simple .job .role{color:#bbb}
+ #simple .stat{background:#1f1f1d;border-color:#33332f}
+ #simple .tag{background:#2a2a27}
+ #simple .job{border-color:#33332f}
+ #simple .job:last-child{border-color:transparent}
+ #simple .job::before{background:#151514;border-color:#ecece8}
+}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}#simple .job .role{font-size:15px}}
+
+.cards{display:grid;gap:10px}
+.card{display:flex;flex-direction:column;gap:3px;padding:10px 12px;text-decoration:none;color:inherit}
+.card b{font-size:15px}
+.card small,.card em{font-size:12px;opacity:.75;font-style:normal}
+.card em{margin-top:2px}
+.win .card{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+.win .card:active{border-color:#404040 #fff #fff #404040}
+#tout .card{border:1px solid #1d6b34;color:#35ff6b}
+#tout .card:hover{background:rgba(53,255,107,.08)}
+#simple .card{background:#fff;border:1px solid #e3e3dd;border-radius:12px;padding:14px 16px;transition:border-color .15s}
+#simple .card:hover{border-color:#1c1c1a}
+@media (prefers-color-scheme:dark){#simple .card{background:#1f1f1d;border-color:#33332f}#simple .card:hover{border-color:#ecece8}}
+#simple .cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+.post{line-height:1.6}
+.post h1{font-size:24px;margin:0 0 2px}
+.post h2{font-size:18px;margin:20px 0 6px}
+.post p,.post ul,.post ol{margin:10px 0}
+.post img{max-width:100%}
+.post code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.post pre{overflow:auto;padding:10px 12px;margin:12px 0}
+.post pre code{font-size:13px}
+.post blockquote{margin:12px 0;padding:2px 14px;border-left:4px solid #808080}
+.win .post pre{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;box-shadow:inset 1px 1px #404040}
+#tout .post{border-left:2px solid #1d6b34;padding-left:12px;margin:8px 0 14px}
+#tout .post pre{border:1px solid #1d6b34}
+#tout .post blockquote{border-color:#1d6b34}
+#tout .post h2{font-size:1.15em}
+#simple #sread{max-width:680px;margin:0 auto;padding:64px 22px 60px}
+#simple #sback{display:inline-block;margin-bottom:22px;text-decoration:none;color:#77776f;font-size:14px}
+#simple .post{font-size:17px;line-height:1.7}
+#simple .post h1{font-size:34px;letter-spacing:-.02em;line-height:1.15}
+#simple .post pre{background:#efefe9;border-radius:10px}
+@media (prefers-color-scheme:dark){#simple .post pre{background:#242421}}
+
+/* ---------- escape hatch ---------- */
+#escape{position:absolute;top:10px;right:12px;width:92px;z-index:5}
+#escape .g{filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5))}
+.dlg{position:fixed;right:14px;bottom:52px;width:330px;max-width:calc(100vw - 24px);z-index:7000;padding:2px;display:none;color:#000}
+.dlg.show{display:block}
+.dlg .tb{background:linear-gradient(90deg,#000080,#1084d0);color:#fff}
+.dbody{display:flex;gap:12px;padding:14px 12px 8px;background:#c0c0c0;line-height:1.45}
+.di{font-size:30px;line-height:1}
+.dbtns{display:flex;justify-content:flex-end;gap:8px;padding:6px 10px 10px;flex-wrap:wrap}
+.dbtns button{font:13px Tahoma,Arial;padding:5px 12px;color:#000;background:#c0c0c0;cursor:pointer;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080}
+.dbtns button:active{border-color:#404040 #fff #fff #404040}
+.dbtns button.def{font-weight:bold;outline:1px dotted #000;outline-offset:-5px}
+#uninst{position:fixed;inset:0;z-index:99998;background:#000;color:#35ff6b;display:none;align-items:center;justify-content:center;padding:20px}
+#uninst.on{display:flex}
+#uninst pre{margin:0;font:22px/1.4 "VT323",ui-monospace,monospace;white-space:pre-wrap}
+@media (max-width:700px){#escape{top:auto;bottom:50px;right:8px}}
+.win .stats{grid-template-columns:repeat(2,1fr)}
+.badge{display:inline-block;margin-left:8px;padding:0 7px;font-size:11px;font-weight:bold;vertical-align:middle;background:#000080;color:#fff}
+#tout .badge{background:#35ff6b;color:#050805}
+#simple .badge{background:#1c1c1a;color:#fff;border-radius:99px;padding:1px 10px}
+.jl{margin:8px 0 0}
+@media (prefers-color-scheme:dark){#simple .badge{background:#ecece8;color:#151514}}
+</style>
+<script src="marked.min.js"></script>
+</head>
+<body data-theme="win95">
+
+<div id="switch" role="group" aria-label="Choose theme">
+ <button data-t="win95" title="Windows 95 theme"><b>95</b><span class="lbl"> Win95</span></button>
+ <button data-t="terminal" title="Terminal theme"><b>&gt;_</b><span class="lbl"> Terminal</span></button>
+ <button data-t="simple" title="Easy-read version"><b>Aa</b><span class="lbl"> Easy read</span></button>
+</div>
+
+<!-- ============ WIN95 ============ -->
+<div id="desk">
+ <div id="icons"></div>
+ <a href="#" id="escape" class="icon" title="Not into 1995? Switch to the plain, easy-to-read version"><div class="g">🚪</div><span>Easy read.bat</span></a>
+ <div id="nag" class="dlg raised" role="dialog" aria-label="Nostalgia.exe">
+  <div class="tb"><span>⚠️</span><span class="t">Nostalgia.exe</span><button id="nagx" title="Close">✕</button></div>
+  <div class="dbody"><div class="di">💾</div><div><b>Windows nostalgia detected.</b><br>Side effects: chunky bevels, a very teal desktop, and mild 1995. Prefer a plain, easy-to-read page?</div></div>
+  <div class="dbtns"><button id="nagKeep">Keep the 90s</button><button id="nagOut" class="def">Show me the easy-read version ⏏</button></div>
+ </div>
+ <div id="uninst"><pre id="uninstTxt"></pre></div>
+ <div id="wins"></div>
+ <div id="menu"><div class="side"><b>Vinay</b>95</div><ul id="mlist"></ul></div>
+ <div id="taskbar">
+  <button id="start"><span>🪟</span>Start</button>
+  <div id="tasks"></div>
+  <div id="clock"></div>
+ </div>
+ <div id="off">It's now safe to turn off your computer.<br><br>(click anywhere to power back on)</div>
+</div>
+
+<!-- ============ TERMINAL ============ -->
+<div id="term">
+ <div id="tout"></div>
+ <form id="tin" autocomplete="off"><span class="pr">vinay@home:~$</span><input id="cmd" spellcheck="false" autocapitalize="off" aria-label="Terminal command"></form>
+ <div class="chips" id="chips"></div>
+</div>
+
+<!-- ============ SIMPLE ============ -->
+<div id="simple"><main id="smain"></main><main id="sread" style="display:none"><a href="#" id="sback">← Back to site</a><article class="post" id="sarticle"></article></main></div>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK — everything on the site comes from here
+   ===================================================== */
+const ME = {
+  name: "Vinay Hegde",
+  headline: "Senior Software / Platform Engineer at Hotjar (Contentsquare)",
+  bio: "I'm a senior software and platform engineer on Hotjar's Developer Experience team. Lately that includes agentic work: we built an internal support agent that answers requests and opens GitHub PRs, and I migrated it to our agent platform with almost no regression, backed by an evaluation harness I built. I also consolidated our CI runners into one fleet that spans multiple GitHub orgs and serves 400+ engineers.\n\nBefore Hotjar I spent five years at Stylight, mostly on backend and data (the B2B web app, sales tracking pipelines, the Redshift migration). Later I became lead engineer of performance marketing, managing three engineers. We built the serverless AWS services marketing managers use to manage campaigns across search, social and display channels, which directly affect revenue. Alongside that I co-founded Welcomy and ran its backend and infrastructure.\n\nOutside work: football and melodic house music. I've always loved tinkering. Some of it is public, but most of it stayed private because it became products.",
+  github:   { label: "GitHub",   url: "https://github.com/hegde5", note: "github.com/hegde5" },
+  linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/in/vinayhegde1", note: "linkedin.com/in/vinayhegde1" },
+  email:    { label: "Email",    user: "vinayhegde2010", domain: "gmail.com" },
+  experience: [
+    { role: "Senior Software / Platform Engineer (promoted from Software Engineer, Jun 2026)", company: "Hotjar by Contentsquare", dates: "Mar 2023 to Present", where: "",
+      summary: "Platform and developer experience: the tooling and pipelines every engineering team ships with.",
+      points: [
+        "Started the idea for an internal support agent and helped build it with my team. It answers requests, opens GitHub PRs and connects to our docs, Jira and Confluence.",
+        "Migrated the agent from AWS Strands to our agent platform (Hermes) with almost no regression, using an evaluation harness of replay, feature and trigger tests run in an isolated environment before rollout.",
+        "Wrote the RFC for and delivered one self-hosted GitHub Actions runner fleet that spans multiple orgs and runs CI for 400+ engineers. It replaced two separate setups, each with its own ARC controllers and scale sets, so there is one fleet to maintain.",
+        "Contributed to the team's Python messaging library for Kafka (MSK), adding Schema Registry support with confluent-kafka, and deployed Schema Registry and Kafka-UI on Kubernetes. Every product team uses the library.",
+        "Wrote the RFC for and built a self-hosted OpenAPI docs platform, then automated TypeScript SDK generation from spec changes.",
+        "Migrated repositories from GitLab to GitHub and apps from Jenkins to ArgoCD (GitOps, Helm). Our team maintains the multi-environment ArgoCD setup and the Developer Experience infrastructure in Terraform, and I contribute to both."
+      ],
+      tags: ["AI agents", "Agent evals", "Kubernetes", "ArgoCD", "GitHub Actions", "Terraform", "Kafka", "Helm", "Python"] },
+    { role: "Lead Engineer, Performance Marketing", company: "Stylight GmbH", dates: "Oct 2021 to Feb 2023", where: "Munich",
+      summary: "Led the team that acquires users across search, social and display channels.",
+      points: [
+        "Managed a team of three. Built and maintained several high-revenue-impact microservices on AWS, serverless on Lambda, Step Functions, SQS, SNS and DynamoDB. Marketing managers use them to manage campaigns across channels and grow sustainably.",
+        "Built a reporting aggregator that fetches cost data from the Google, Bing and Facebook APIs. The reports underpin the company's financial reporting and help marketing managers optimize campaigns.",
+        "Built and maintained feed generation services that process millions of products into feeds used to buy traffic on marketing channels.",
+        "Hired, retained and mentored engineers, with a focus on personal development and a feedback culture."
+      ],
+      tags: ["AWS", "Serverless", "DynamoDB", "Python", "Leadership"] },
+    { role: "Co-Founder (alongside my job at Stylight)", company: "Welcomy GmbH", badge: "Founder", link: { label: "Read how we built it", url: "https://medium.com/@welcomy_tech/tech-stack-of-a-bootstrapped-startup-3669f2fa864" }, dates: "Mar 2019 to Feb 2023", where: "Munich",
+      summary: "Digital customer experience portals for handling every post-purchase need of a company's customers.",
+      points: [
+        "Co-founded the company and, in a team of three, built and ran the entire backend and the AWS infrastructure.",
+        "Python, Flask and Postgres on AWS, run free for a year through the AWS Activate startup program.",
+        "Also did the pre-sales work: lead generation and email campaigns to reach potential customers."
+      ],
+      tags: ["Python","Flask","Postgres","AWS","Startup"] },
+    { role: "Software Engineer", company: "Stylight GmbH", dates: "Apr 2018 to Oct 2021", where: "Munich",
+      summary: "Cross-functional team building web apps, APIs, microservices and data pipelines, plus reporting and billing automation.",
+      points: [
+        "Built the B2B web app where customers see their analytics and reports.",
+        "Led development of an end-to-end sales conversion tracking pipeline on AWS that handles about 1 million sales events a month.",
+        "Co-architected a background job system that migrated a terabyte of reporting data from RDS to Redshift. Long report queries got faster.",
+        "Migrated a monolith from Python 2 to 3 and set up CI/CD for Chrome extensions."
+      ],
+      tags: ["AWS","Redshift","Python","CI/CD"] },
+    { role: "Software Engineer", company: "Contracts 365 (formerly Corridor)", dates: "Oct 2016 to Mar 2018", where: "",
+      summary: "R&D team on a multi-tenant, cloud-based contract management product.",
+      points: [
+        "Built reusable UI components with Angular 4, TypeScript, Redux and Material design.",
+        "Wrote JSON generators for dynamic UI, which cut client configuration work, and configured Azure WebJobs for background processing."
+      ],
+      tags: ["Angular","TypeScript","Redux","Azure"] },
+    { role: "Collaborative Solutions Delivery Co-op", company: "MassMutual Financial Group", dates: "Jan 2016 to Jul 2016", where: "Boston",
+      summary: "Co-op while studying at Northeastern.",
+      points: [
+        "Built a data-heavy BI dashboard (C#, jQuery, Google Visualization API) and cut its server calls by 45% by caching data in a dictionary.",
+        "Built a release-management framework and an enterprise learning site connected to Lynda.com and Safari Books.",
+        "Finished top five in a company-wide hackathon with Spendalizer, an Angular budgeting app."
+      ],
+      tags: ["C#","JavaScript","jQuery","Angular"] }
+  ],
+  projects: [
+    { name: "Katha", url: "https://katharecord.in/", desc: "Helps families record and preserve their stories through conversations.", tags: ["Side project"] },
+    { name: "PyDoc for VS Code", url: "https://github.com/hegde5/VS-Code-PyDoc-Extension", desc: "A VS Code extension that adds docstrings to Python functions and classes.", tags: ["VS Code","Python","Open source"] },
+    { name: "manage-repo-variable", url: "https://github.com/hegde5/manage-repo-variable", desc: "A GitHub Action that creates or updates repository variables from CI workflows through the GitHub REST API.", tags: ["GitHub Actions","Open source"] },
+    { name: "flask-to-beanstalk", url: "https://github.com/hegde5/flask-to-beanstalk", desc: "Deploy any Flask app to AWS Elastic Beanstalk in minutes. Boilerplate code plus CI/CD included.", tags: ["Flask","AWS","CI/CD"] },
+    { name: "More on GitHub", url: "https://github.com/hegde5?tab=repositories", desc: "Other experiments and small projects.", tags: ["GitHub"] }
+  ],
+  opensource: [
+    { name: "mise-action", url: "https://github.com/jdx/mise-action/pull/619", desc: "Fixed a GitHub API rate-limit failure when mise self-updates inside the action, by passing the token to that step. PR #619.", tags: ["GitHub Actions","CI/CD","Open source"] },
+    { name: "PyGithub", url: "https://github.com/hegde5/PyGithub/commit/5687226b47c1d14cc2f8e54075ca24f9d389b176", desc: "Added an affiliation filter (outside, direct or all) to get_collaborators(), with tests. PR #938, fixing issue #937.", tags: ["Python","GitHub API","Merged"] },
+    { name: "GCommit", url: "https://github.com/hegde5/GCommit/commit/88c377eb17503d6bce8503fd91608f95d5368427", desc: "Fixed error handling by catching the OSError base class in a git plugin for pair-programming commits.", tags: ["Python","Git"] },
+    { name: "And smaller fixes", url: "https://github.com/hegde5", desc: "A few small contributions to tiny open-source projects. They show up as plain forks on my profile.", tags: ["Open source"] }
+  ],
+  writing: [
+    { title: "Tech Stack of a Bootstrapped Startup", url: "https://medium.com/@welcomy_tech/tech-stack-of-a-bootstrapped-startup-3669f2fa864", iso: "2022-02-13", where: "Medium · Welcomy Tech",
+      desc: "The tools behind Welcomy: frontend and backend choices, AWS with Elastic Beanstalk, CI/CD, containers and developer tooling." }
+  ],
+  education: [
+    { school: "Northeastern University, Boston", degree: "M.S. Computer Science", dates: "2014 to 2016" },
+    { school: "Bangalore Institute of Technology", degree: "B.E. Computer Science", dates: "Graduated 2014" }
+  ],
+  skills: ["Python", "AWS serverless", "Kubernetes", "Argo CD / GitOps", "Terraform", "Helm", "GitHub Actions", "CI/CD", "Redshift", "Developer experience", "AI agents", "Agent evals", "Agent harnesses (Strands, Hermes)", "Kafka"]
+};
+
+/* ---------------- shared renderers ---------------- */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tagsHTML=a=>`<div class="tags">${a.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+const eduHTML=()=>ME.education.map(e=>`<div class="edu"><b>${esc(e.degree)}</b><br>${esc(e.school)} <span class="muted">· ${esc(e.dates)}</span></div>`).join("");
+const bioHTML=(cls="")=>ME.bio.split("\n\n").map(t=>`<p${cls?` class="${cls}"`:""}>${esc(t)}</p>`).join("");
+const aboutHTML=()=>`<h2>${esc(ME.name)}</h2><div class="muted">${esc(ME.headline)}</div>${bioHTML()}<p><b>Toolbox</b></p>${tagsHTML(ME.skills)}`;
+const expHTML=()=>ME.experience.map(j=>`<div class="job"><div class="jh"><div class="jt"><b>${esc(j.company)}</b>${j.badge?`<span class="badge">${esc(j.badge)}</span>`:""}<span class="role">${esc(j.role)}</span></div>
+  <div class="jd">${esc(j.dates)}${j.where?" · "+esc(j.where):""}</div></div>
+  ${j.summary?`<p class="sum">${esc(j.summary)}</p>`:""}<ul>${j.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${tagsHTML(j.tags||[])}${j.link?`<p class="jl"><a href="${j.link.url}" target="_blank" rel="noopener">${esc(j.link.label)} ↗</a></p>`:""}</div>`).join("")+
+  `<h3>Education</h3>${eduHTML()}`;
+const projectsHTML=(list=ME.projects)=>`<div class="cards">${list.map(x=>`<a class="card" href="${x.url}" target="_blank" rel="noopener"><b>${esc(x.name)} ↗</b><span>${esc(x.desc)}</span>${tagsHTML(x.tags||[])}</a>`).join("")}</div>`;
+const fmt=iso=>{const d=new Date(iso+"T00:00:00");return isNaN(d)?(iso||""):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+let POSTS=[];
+async function loadPosts(){try{const r=await fetch("posts/index.json",{cache:"no-cache"});if(r.ok)POSTS=await r.json()}catch(e){}}
+const blogItems=()=>[...POSTS.map(p=>({...p,internal:true})),...ME.writing.map(w=>({...w,date:w.iso,internal:false}))].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+const writingHTML=()=>`<div class="cards">${blogItems().map(x=>x.internal
+  ?`<a class="card" href="#" data-post="${esc(x.slug)}"><small>${esc(fmt(x.date))}${(x.tags||[]).map(t=>t.toLowerCase()).includes("til")?'<span class="badge">TIL</span>':""}</small><b>${esc(x.title)}</b><span>${esc(x.summary||"")}</span>${(x.tags||[]).length?tagsHTML(x.tags):""}<em>Read here →</em></a>`
+  :`<a class="card" href="${x.url}" target="_blank" rel="noopener"><small>${esc(fmt(x.date))} · ${esc(x.where)}</small><b>${esc(x.title)} ↗</b><span>${esc(x.desc)}</span><em>Read on Medium</em></a>`).join("")}</div>`;
+const mailAddr=()=>ME.email.user+"\u0040"+ME.email.domain;
+const mailText=()=>ME.email.user+" [at] "+ME.email.domain.replace(/\./g," [dot] ");
+const linksHTML=()=>`<div class="lk">
+  <a href="${ME.github.url}" target="_blank" rel="noopener">🐙 ${ME.github.label}<small>${esc(ME.github.note)}</small></a>
+  <a href="${ME.linkedin.url}" target="_blank" rel="noopener">🔗 ${ME.linkedin.label}<small>${esc(ME.linkedin.note)}</small></a>
+  <a href="#" data-mail title="Click to copy my email address">✉️ ${ME.email.label}<small>${esc(mailText())}</small></a></div>`;
+
+/* ---------------- theme handling ---------------- */
+const THEMES=["win95","terminal","simple"];
+function setTheme(t,fromHash){
+  if(!THEMES.includes(t))t="win95";
+  document.body.dataset.theme=t;
+  document.querySelectorAll("#switch button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  try{localStorage.setItem("theme",t)}catch(e){}
+  if(!fromHash&&location.hash!=="#"+t){try{location.hash=t}catch(e){}}
+  if(t==="terminal"){setTimeout(()=>$("#cmd").focus({preventScroll:true}),50);if(!booted)bootTerm()}
+  if(t!=="win95")closeMenu();
+}
+document.querySelectorAll("#switch button").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(THEMES.includes(h))setTheme(h,true)});
+
+/* ---------------- SIMPLE ---------------- */
+const renderSimple=()=>{$("#smain").innerHTML=`<div class="hello">Hello, I'm</div><h1>${esc(ME.name)}</h1><div class="lead">${esc(ME.headline)}</div>
+ ${bioHTML("bio")}${linksHTML()}
+ <h2 class="s">Experience</h2><div class="timeline">${expHTML().replace(/<h3>Education<\/h3>[\s\S]*$/,"")}</div>
+ <h2 class="s">Projects</h2>${projectsHTML()}
+ <h2 class="s">Open source</h2>${projectsHTML(ME.opensource)}
+ <h2 class="s">Blog</h2>${writingHTML()}
+ <h2 class="s">Toolbox</h2>${tagsHTML(ME.skills)}
+ <h2 class="s">Education</h2>${eduHTML()}
+ <footer>Prefer the retro look? Use the buttons top-right.</footer>`};renderSimple();
+
+/* ---------------- WIN95 ---------------- */
+const isMobile=()=>matchMedia("(max-width:700px)").matches;
+const apps={
+  about:{title:"About Me",icon:"👤",w:420,x:150,y:30,html:()=>aboutHTML()+`<p class="muted">Tip: open <b>Experience</b> and <b>Contact</b> from the desktop.</p>`},
+  exp:{title:"Experience",icon:"💼",w:560,x:210,y:70,html:()=>expHTML()},
+  contact:{title:"Contact",icon:"📧",w:360,x:260,y:110,html:()=>`<p>Get in touch:</p>`+linksHTML()},
+  projects:{title:"Projects",icon:"🧪",w:460,x:240,y:50,html:()=>`<p class="muted">Side projects and tinkering.</p>`+projectsHTML()+`<h3>Open source contributions</h3>`+projectsHTML(ME.opensource)},
+  blog:{title:"Blog",icon:"✍️",w:460,x:280,y:80,html:()=>`<p class="muted">Things I've written.</p>`+writingHTML()},
+  display:{title:"Display Properties",icon:"🎨",w:340,x:300,y:90,html:()=>`<p><b>Choose a theme</b></p>
+    <p><label><input type="radio" name="th" value="win95" checked> Windows 95 (you are here)</label></p>
+    <p><label><input type="radio" name="th" value="terminal"> Terminal (green phosphor)</label></p>
+    <p><label><input type="radio" name="th" value="simple"> Easy read (plain, simple page)</label></p>
+    <p class="muted">Changes apply immediately.</p>`,
+    after:el=>el.querySelectorAll("input[name=th]").forEach(r=>r.onchange=()=>setTheme(r.value))}
+};
+const desktopIcons=[["about","👤","About Me"],["exp","💼","Experience"],["contact","📧","Contact"],["projects","🧪","Projects"],["blog","✍️","Blog"],
+  ["link:github","🐙","GitHub"],["link:linkedin","🔗","LinkedIn"],["display","🎨","Display"]];
+const open_={};let z=10;
+function mkWin(id){
+  const a=apps[id],w=document.createElement("div");
+  w.className="win raised";w.id="w-"+id;
+  w.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;z-index:${++z}`;
+  w.innerHTML=`<div class="tb"><span>${a.icon}</span><span class="t">${a.title}</span>
+    <button class="mn" title="Minimize">_</button><button class="mx" title="Maximize">□</button><button class="cl" title="Close">✕</button></div>
+    <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+    <div class="body sunken">${a.html()}</div>`;
+  $("#wins").appendChild(w);
+  w.addEventListener("pointerdown",()=>focusWin(id));
+  w.querySelector(".mn").onclick=e=>{e.stopPropagation();w.classList.add("min");syncTasks()};
+  w.querySelector(".mx").onclick=e=>{e.stopPropagation();w.classList.toggle("max")};
+  w.querySelector(".cl").onclick=e=>{e.stopPropagation();w.remove();delete open_[id];syncTasks()};
+  const bar=w.querySelector(".tb");
+  bar.ondblclick=e=>{if(!e.target.closest("button"))w.classList.toggle("max")};
+  bar.addEventListener("pointerdown",e=>{
+    if(isMobile()||w.classList.contains("max")||e.target.closest("button"))return;
+    const r=w.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;
+    bar.setPointerCapture(e.pointerId);
+    const mv=ev=>{w.style.left=Math.max(-w.offsetWidth+80,Math.min(innerWidth-80,ev.clientX-dx))+"px";w.style.top=Math.max(0,Math.min(innerHeight-70,ev.clientY-dy))+"px"};
+    const up=()=>{bar.removeEventListener("pointermove",mv);bar.removeEventListener("pointerup",up)};
+    bar.addEventListener("pointermove",mv);bar.addEventListener("pointerup",up);
+  });
+  if(a.after)a.after(w);
+  open_[id]=w;return w;
+}
+function openApp(id){
+  let w=open_[id]||mkWin(id);w.classList.remove("min");focusWin(id);syncTasks();closeMenu();
+}
+function focusWin(id){
+  Object.entries(open_).forEach(([k,w])=>w.classList.toggle("active",k===id));
+  if(open_[id])open_[id].style.zIndex=++z;syncTasks();
+}
+function syncTasks(){
+  const t=$("#tasks");t.innerHTML="";
+  Object.entries(open_).forEach(([id,w])=>{
+    const b=document.createElement("button");b.className="task"+(w.classList.contains("active")&&!w.classList.contains("min")?" on":"");
+    b.textContent=apps[id].icon+" "+apps[id].title;
+    b.onclick=()=>{if(w.classList.contains("min")||!w.classList.contains("active"))openApp(id);else{w.classList.add("min");w.classList.remove("active");syncTasks()}};
+    t.appendChild(b);
+  });
+}
+/* icons */
+const ic=$("#icons");
+desktopIcons.forEach(([id,g,label])=>{
+  const isLink=id.startsWith("link:");
+  const el=document.createElement(isLink?"a":"div");
+  el.className="icon";el.tabIndex=0;
+  el.innerHTML=`<div class="g">${g}</div><span>${label}</span>`;
+  const go=()=>{if(isLink)window.open(ME[id.slice(5)].url,"_blank","noopener");else openApp(id)};
+  if(isLink)el.href=ME[id.slice(5)].url,el.target="_blank",el.rel="noopener";
+  const sel=()=>{document.querySelectorAll(".icon").forEach(i=>i.classList.remove("sel"));el.classList.add("sel")};
+  el.addEventListener("click",e=>{sel();if(isMobile()&&!isLink)openApp(id);if(isLink&&!isMobile()){e.preventDefault()}});
+  el.addEventListener("dblclick",e=>{e.preventDefault();go()});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+  ic.appendChild(el);
+});
+$("#desk").addEventListener("pointerdown",e=>{if(!e.target.closest(".icon"))document.querySelectorAll(".icon").forEach(i=>i.classList.remove("sel"));if(!e.target.closest("#menu,#start"))closeMenu()});
+/* start menu */
+const items=[["👤","About Me",()=>openApp("about")],["💼","Experience",()=>openApp("exp")],["🧪","Projects",()=>openApp("projects")],["✍️","Blog",()=>openApp("blog")],["📧","Contact",()=>openApp("contact")],"-",
+  ["🎨","Display Properties…",()=>openApp("display")],["⌨️","Switch to Terminal",()=>setTheme("terminal")],["🚪","Easy-read version…",()=>{closeMenu();leaveNostalgia()}],"-",
+  ["🔌","Shut Down…",()=>{closeMenu();$("#off").classList.add("on")}]];
+items.forEach(it=>{
+  if(it==="-"){$("#mlist").appendChild(document.createElement("hr"));return}
+  const li=document.createElement("li");li.innerHTML=`<span>${it[0]}</span>${it[1]}`;li.onclick=it[2];$("#mlist").appendChild(li);
+});
+function closeMenu(){$("#menu").classList.remove("open");$("#start").classList.remove("open")}
+$("#start").onclick=e=>{e.stopPropagation();$("#menu").classList.toggle("open");$("#start").classList.toggle("open")};
+$("#off").onclick=()=>$("#off").classList.remove("on");
+/* clock */
+const tick=()=>{$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};tick();setInterval(tick,20000);
+
+/* ---------------- TERMINAL ---------------- */
+let booted=false;
+const out=$("#tout"),termEl=$("#term");
+const hist=[];let hi=0;
+function print(html,cls=""){const d=document.createElement("div");d.className="line "+cls;d.innerHTML=html;out.appendChild(d);termEl.scrollTop=termEl.scrollHeight}
+const cmds={
+  help:()=>print(`Available commands:
+  <b>about</b>       who am I
+  <b>experience</b>  work history
+  <b>projects</b>    side projects
+  <b>blog</b>        things I've written
+  <b>read</b> &lt;name&gt;  open a post
+  <b>contact</b>     github, linkedin, email
+  <b>github</b> / <b>linkedin</b> / <b>email</b>   quick links
+  <b>theme</b> win95|simple   switch look
+  <b>clear</b>       clear the screen
+  <b>exit</b>        easy-read view
+  <b>sudo</b>        try it`),
+  about:()=>print(aboutHTML()),
+  experience:()=>print(expHTML()),
+  contact:()=>print(linksHTML()),
+  github:()=>print(`<a href="${ME.github.url}" target="_blank" rel="noopener">${esc(ME.github.url)}</a>`),
+  linkedin:()=>print(`<a href="${ME.linkedin.url}" target="_blank" rel="noopener">${esc(ME.linkedin.url)}</a>`),
+  email:()=>print(`<a href="#" data-mail>${esc(mailText())}</a> <span class="dim">(click to copy)</span>`),
+  projects:()=>print(projectsHTML()+"<h3>Open source contributions</h3>"+projectsHTML(ME.opensource)),
+  blog:()=>print(writingHTML()),
+  read:a=>a[0]?openPost(a[0]):print("usage: read &lt;post-name&gt; — try <b>blog</b> first"),
+  clear:()=>{out.innerHTML=""},
+  whoami:()=>print("vinay — and you're a visitor. Welcome."),
+  ls:()=>print("about.txt  experience/  contact.md  <span class=dim>.secrets (nice try)</span>"),
+  sudo:a=>{if(/remove\s+nostalgia|rm\s+-rf\s+nostalgia/.test(a.join(" "))){print("Removing nostalgia... done.");setTimeout(()=>setTheme("simple"),700)}else print("vinay is not in the sudoers file. This incident will be reported.")},
+  exit:()=>{print("logout. Switching to the easy-read view...");setTimeout(()=>setTheme("simple"),600)},
+  theme:a=>{if(THEMES.includes(a[0]))setTheme(a[0]);else print("usage: theme win95|terminal|simple (simple = easy read)")}
+};
+cmds.cat=a=>a[0]==="about.txt"?cmds.about():a[0]==="contact.md"?cmds.contact():print(`cat: ${esc(a[0]||"")}: No such file`);
+function run(line){
+  print(`<span class="pr">vinay@home:~$</span> ${esc(line)}`);
+  const [c,...a]=line.trim().split(/\s+/);if(!c)return;
+  (cmds[c.toLowerCase()]||(()=>print(`command not found: ${esc(c)} — try <b>help</b>`)))(a);
+}
+function bootTerm(){
+  booted=true;
+  print(`<span class="dim">VH-OS v1.0 — type <b>help</b>, or <b>exit</b> for the easy-read view</span>`);
+  ["about","experience","contact"].forEach(c=>{print(`<span class="pr">vinay@home:~$</span> ${c}`);cmds[c]()});
+}
+$("#chips").innerHTML=["help","about","experience","projects","blog","contact","exit","clear"].map(c=>`<button>${c}</button>`).join("");
+$("#chips").onclick=e=>{if(e.target.tagName==="BUTTON")run(e.target.textContent)};
+$("#tin").onsubmit=e=>{e.preventDefault();const v=$("#cmd").value;if(v.trim()){hist.push(v);hi=hist.length}run(v);$("#cmd").value=""};
+$("#cmd").addEventListener("keydown",e=>{
+  if(e.key==="ArrowUp"&&hist.length){hi=Math.max(0,hi-1);$("#cmd").value=hist[hi];e.preventDefault()}
+  if(e.key==="ArrowDown"){hi=Math.min(hist.length,hi+1);$("#cmd").value=hist[hi]||"";e.preventDefault()}
+});
+termEl.addEventListener("click",()=>{if(!getSelection().toString())$("#cmd").focus({preventScroll:true})});
+
+/* ---------------- blog reader ---------------- */
+async function fetchPost(slug){
+  const r=await fetch("posts/"+encodeURIComponent(slug)+".md");if(!r.ok)throw 0;
+  const t=(await r.text()).replace(/^---\s*\n[\s\S]*?\n---\s*\n?/,"");
+  return window.marked?marked.parse(t):`<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
+}
+const postMeta=slug=>POSTS.find(p=>p.slug===slug)||{title:slug};
+async function fillPost(el,slug){
+  try{const m=postMeta(slug);el.innerHTML=`<h1>${esc(m.title)}</h1><div class="muted">${m.date?esc(fmt(m.date)):""}</div>`+await fetchPost(slug)}
+  catch(e){el.textContent="Couldn't load this post."}
+}
+function openPost(slug){
+  const t=document.body.dataset.theme;
+  if(t==="win95"){
+    const id="post:"+slug;
+    if(!apps[id])apps[id]={title:postMeta(slug).title,icon:"📝",w:600,x:170+(Math.random()*80|0),y:30+(Math.random()*60|0),html:()=>`<div class="post">Loading…</div>`,after:el=>fillPost(el.querySelector(".post"),slug)};
+    openApp(id);
+  }else if(t==="terminal"){
+    print(`<span class="pr">vinay@home:~$</span> cat posts/${esc(slug)}.md`);
+    const d=document.createElement("div");d.className="line post";out.appendChild(d);fillPost(d,slug);
+  }else{
+    $("#smain").style.display="none";$("#sread").style.display="block";$("#sarticle").textContent="Loading…";
+    fillPost($("#sarticle"),slug);$("#simple").scrollTop=0;
+  }
+}
+$("#sback").onclick=e=>{e.preventDefault();$("#sread").style.display="none";$("#smain").style.display="block"};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-post]");if(a){e.preventDefault();openPost(a.dataset.post);return}
+  const m=e.target.closest("[data-mail]");if(m){
+    e.preventDefault();const addr=mailAddr();
+    try{navigator.clipboard.writeText(addr).catch(()=>{})}catch(err){}
+    const sm=m.querySelector("small");(sm||m).textContent="Copied: "+addr;
+    try{location.href="mailto:"+addr}catch(err){}
+  }
+});
+
+/* ---------------- escape hatch ---------------- */
+function leaveNostalgia(){
+  const o=$("#uninst"),t=$("#uninstTxt");o.classList.add("on");
+  const lines=["C:\\> sudo apt remove nostalgia","Reading package lists... Done","Removing teal-desktop (1995.0) ...","Removing chunky-bevels (2.0) ...","Removing start-menu-sound (n/a) ...","Done. Welcome to the 2020s."];
+  t.textContent="";let i=0;
+  const step=()=>{if(i<lines.length){t.textContent+=lines[i++]+"\n";setTimeout(step,260)}else setTimeout(()=>{o.classList.remove("on");setTheme("simple")},500)};
+  step();
+}
+$("#escape").addEventListener("click",e=>{e.preventDefault();leaveNostalgia()});
+const nag=$("#nag");
+const nagSeen=()=>{try{return localStorage.getItem("nagSeen")}catch(e){return null}};
+const nagClose=()=>{nag.classList.remove("show");try{localStorage.setItem("nagSeen","1")}catch(e){}};
+$("#nagx").onclick=nagClose;$("#nagKeep").onclick=nagClose;
+$("#nagOut").onclick=()=>{nagClose();leaveNostalgia()};
+setTimeout(()=>{if(document.body.dataset.theme==="win95"&&!nagSeen())nag.classList.add("show")},1500);
+
+/* ---------------- boot ---------------- */
+let start="win95";
+try{const h=location.hash.slice(1);start=THEMES.includes(h)?h:(localStorage.getItem("theme")||"win95")}catch(e){}
+setTheme(start,true);
+if(!isMobile())openApp("about");
+loadPosts().then(()=>{renderSimple();if(open_.blog)open_.blog.querySelector(".body").innerHTML=apps.blog.html()});
+</script>
+</body>
+</html>
