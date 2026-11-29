@@ -3,14 +3,16 @@
 Source for my personal site: https://hegde5.github.io
 
 A single static page with three views you can switch between: Windows 95,
-Terminal, and a plain "Easy read" layout. No build step and no framework.
+Terminal, and a plain "Easy read" layout. No framework and no bundler.
+GitHub Pages serves the files as they are.
 
 ## Layout
 
 - `index.html`: the page. Content (experience, projects, links) lives in the
   `ME` block at the top of the `<script>`.
 - `posts/`: blog posts as markdown. `posts/index.json` is generated.
-- `tools/build_index.py`: rebuilds `posts/index.json` from the posts.
+- `tools/build_index.py`: generates `posts/index.json`, the list of posts the
+  site reads. It is the only generated file.
 - `marked.min.js`: markdown renderer, vendored.
 
 ## Writing a post
@@ -26,8 +28,9 @@ the name, starting with a header:
     ---
     Post body in markdown.
 
-A GitHub Action rebuilds `posts/index.json` when you push. To do it by hand,
-run `python3 tools/build_index.py`.
+When a post is pushed, a GitHub Action (`.github/workflows/build-index.yml`)
+regenerates `posts/index.json` and commits it. It doesn't deploy anything.
+To do it by hand, run `python3 tools/build_index.py` before committing.
 
 - `draft: true` hides a post.
 - `tags: til` adds a TIL ("Today I Learned") badge.
@@ -42,7 +45,8 @@ because the browser blocks `fetch` on `file://`.
 
 ## Hosting
 
-Served by GitHub Pages from `main`, root folder.
+Served by GitHub Pages straight from the `main` branch, root folder. There is
+no deploy workflow.
 
 ## License
 
